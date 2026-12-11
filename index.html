@@ -1,140 +1,235 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAMA PRANK CALL</title>
+<meta name="theme-color" content="#090812">
+<title>TAMA PRANK CALL V2</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;background:#080711;color:white;
- font-family:Arial,sans-serif;display:grid;place-items:center;
- padding:20px
+ margin:0;background:#090812;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;padding:22px 14px;
 }
-.app{
- width:100%;max-width:410px;padding:28px;
- background:#151326;border:1px solid #49318a;
- border-radius:24px;box-shadow:0 0 35px #673ab755
+.app{width:100%;max-width:430px}
+.header{text-align:center;padding:18px 0 25px}
+.logo{
+ width:65px;height:65px;border-radius:20px;
+ display:grid;place-items:center;margin:auto;
+ background:linear-gradient(135deg,#a855f7,#4f46e5);
+ font-size:27px;font-weight:bold;
+ box-shadow:0 0 30px #9333ea66;
 }
-h1{text-align:center;color:#c7a5ff;letter-spacing:2px}
-.sub{text-align:center;color:#aaa;font-size:12px}
-label{display:block;margin:25px 0 8px;color:#c9b5ff}
-input{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #59418d;background:#0c0a17;
- color:white;font-size:16px;outline:none
+h1{font-size:23px;letter-spacing:2px;margin:17px 0 6px}
+.sub{font-size:11px;color:#aaa;letter-spacing:2px}
+.panel{
+ background:#171426;border:1px solid #34284f;
+ border-radius:20px;padding:20px;margin-bottom:15px;
+}
+.label{display:block;color:#c4b5fd;font-size:13px;margin:12px 0 8px}
+input,select{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #493b68;background:#0c0a16;
+ color:white;font-size:15px;outline:none;
 }
 button{
- width:100%;padding:15px;margin-top:14px;
- border:0;border-radius:12px;font-weight:bold;
- cursor:pointer;font-size:15px
+ width:100%;padding:14px;border:0;border-radius:12px;
+ font-size:14px;font-weight:bold;margin-top:12px;
+ cursor:pointer;
 }
-.start{background:#8b5cf6;color:white}
-.stop{background:#392c51;color:white}
-.status{text-align:center;color:#c7a5ff;margin-top:22px}
-.script{
- background:#0b0915;border-radius:14px;padding:18px;
- margin-top:20px;line-height:1.7;color:#ddd;
- min-height:130px
+.primary{background:linear-gradient(90deg,#9333ea,#6366f1);color:white}
+.secondary{background:#302747;color:white}
+.danger{background:#54252f;color:#ffd8df}
+.status{
+ text-align:center;font-size:12px;color:#c4b5fd;
+ margin:15px 0;
 }
-.small{text-align:center;color:#888;font-size:11px;margin-top:22px}
+.call{
+ display:none;text-align:center;
+ background:linear-gradient(160deg,#21183a,#0d0b17);
+ border:1px solid #59418d;border-radius:23px;
+ padding:25px 20px;margin-bottom:15px;
+}
+.avatar{
+ width:85px;height:85px;border-radius:50%;
+ margin:10px auto 17px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#9333ea,#4338ca);
+ font-size:35px;
+}
+.callname{font-size:22px;font-weight:bold}
+.callsub{font-size:12px;color:#aaa;margin-top:8px}
+.timer{font-size:13px;color:#c4b5fd;margin:18px 0}
+.message{
+ background:#0c0a16;border:1px solid #35294d;
+ border-radius:14px;padding:17px;line-height:1.7;
+ min-height:105px;color:#eee;margin-top:15px;
+}
+.actions{display:flex;gap:10px}
+.actions button{flex:1}
+.note{font-size:11px;line-height:1.6;color:#999;text-align:center}
+.footer{text-align:center;color:#777;font-size:11px;padding:15px}
 </style>
 </head>
 <body>
-<div class="app">
- <h1>TAMA PRANK CALL</h1>
- <p class="sub">BY TAMA-ID • VERSION 1.0</p>
+<main class="app">
+ <header class="header">
+  <div class="logo">T</div>
+  <h1>TAMA PRANK CALL</h1>
+  <div class="sub">TAMA-ID • VERSION 2.0</div>
+ </header>
 
- <label>Nomor WhatsApp target</label>
- <input id="number" type="tel" placeholder="Contoh: 62812xxxxxxxx">
+ <section class="panel" id="setup">
+  <div class="label">NOMOR / IDENTITAS SIMULASI</div>
+  <input id="number" type="tel" placeholder="Contoh: 62812xxxxxxxx">
 
- <button class="start" onclick="startPrank()">MULAI SIMULASI</button>
- <button class="stop" onclick="stopPrank()">AKHIRI</button>
+  <div class="label">PILIH SKENARIO PRANK</div>
+  <select id="scenario">
+   <option value="kolor">Laporan Kolor Wanita</option>
+   <option value="paket">Paket Misterius</option>
+   <option value="alamat">Salah Alamat</option>
+   <option value="pengumuman">Pengumuman Absurd</option>
+  </select>
 
- <div class="status" id="status">● SIAP DIGUNAKAN</div>
- <div class="script" id="script">
-  Masukkan nomor untuk memulai simulasi prank.
- </div>
+  <div class="label">KECEPATAN SUARA</div>
+  <select id="speed">
+   <option value="0.85">Lambat</option>
+   <option value="1" selected>Normal</option>
+   <option value="1.15">Cepat</option>
+  </select>
 
- <button class="start" onclick="speakAgain()">PUTAR ULANG SUARA</button>
- <p class="small">Simulasi lokal. Tidak melakukan panggilan WhatsApp sungguhan.</p>
-</div>
+  <button class="primary" onclick="prepareCall()">MULAI SIMULASI</button>
+  <p class="note">Ini bukan panggilan WhatsApp. Nomor hanya ditampilkan sebagai identitas simulasi.</p>
+ </section>
+
+ <section class="call" id="call">
+  <div class="status" id="callStatus">SIMULASI PANGGILAN</div>
+  <div class="avatar">T</div>
+  <div class="callname">TAMA PRANK</div>
+  <div class="callsub" id="callNumber"></div>
+  <div class="timer" id="timer">SIMULASI BELUM DIMULAI</div>
+  <div class="message" id="message">
+   Tunggu persetujuan penerima untuk memulai audio.
+  </div>
+  <div class="actions">
+   <button class="primary" onclick="acceptCall()">MULAI AUDIO</button>
+   <button class="danger" onclick="endCall()">AKHIRI</button>
+  </div>
+  <button class="secondary" onclick="replay()">PUTAR ULANG</button>
+ </section>
+
+ <section class="panel">
+  <div class="label">KONTROL AUDIO</div>
+  <button class="secondary" onclick="stopAudio()">HENTIKAN SUARA</button>
+  <p class="note">Gunakan hanya sebagai hiburan dengan persetujuan orang yang mendengarkan.</p>
+ </section>
+
+ <div class="footer">© 2026 TAMA-ID • PRANK CALL SIMULATOR</div>
+</main>
 
 <script>
-const messages=[
- "Halo, selamat siang.",
- "Ini dari pusat.",
- "Kami menerima laporan bahwa Anda telah mencuri kolor wanita.",
- "Mohon segera mengembalikan barang bukti tersebut.",
- "Terima kasih. Awokawok!"
-];
+const scripts={
+ kolor:[
+  "Halo, selamat siang.",
+  "Ini adalah simulasi pengumuman dari pusat.",
+  "Kami menerima laporan bahwa Anda telah mencuri kolor wanita.",
+  "Mohon segera mengembalikan barang bukti tersebut.",
+  "Terima kasih. Awokawok!"
+ ],
+ paket:[
+  "Halo, selamat siang.",
+  "Kami ingin mengonfirmasi paket misterius Anda.",
+  "Paket tersebut berisi satu kilogram kerupuk dan tiga sandal sebelah kiri.",
+  "Silakan tertawa karena ini cuma prank!"
+ ],
+ alamat:[
+  "Halo, permisi.",
+  "Apakah benar ini rumah pemilik ayam yang suka rapat tengah malam?",
+  "Maaf, sepertinya kami salah alamat.",
+  "Tenang, ini hanya simulasi prank!"
+ ],
+ pengumuman:[
+  "Perhatian, perhatian.",
+  "Telah diumumkan bahwa Anda resmi menjadi ketua perkumpulan kaum rebahan.",
+  "Rapat akan dilaksanakan di atas kasur masing-masing.",
+  "Sekian pengumuman absurd hari ini!"
+ ]
+};
 
+let current=[];
 let index=0;
 let running=false;
+let timerInterval=null;
+let seconds=0;
 
-function startPrank(){
+function prepareCall(){
  const number=document.getElementById("number").value.trim();
+ if(!number){alert("Isi identitas simulasi dulu!");return}
+ document.getElementById("callNumber").textContent=number;
+ document.getElementById("setup").style.display="none";
+ document.getElementById("call").style.display="block";
+ document.getElementById("callStatus").textContent="SIMULASI SIAP";
+ document.getElementById("message").textContent=
+ "Pastikan pendengar mengetahui ini adalah prank dan setuju mendengarkan audio.";
+}
 
- if(!number){
-  alert("Masukkan nomor terlebih dahulu!");
-  return;
- }
-
- document.getElementById("status").textContent="● SIMULASI SIAP";
- document.getElementById("script").textContent=
- "Nomor: "+number+
- "\n\nMinta persetujuan penerima terlebih dahulu sebelum memutar audio prank.";
-
- if(!confirm("Pastikan penerima setuju mendengarkan audio prank. Lanjutkan?"))return;
-
- running=true;
+function acceptCall(){
+ if(!confirm("Apakah pendengar sudah setuju mendengarkan audio prank?"))return;
+ current=scripts[document.getElementById("scenario").value];
  index=0;
+ running=true;
+ seconds=0;
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  seconds++;
+  document.getElementById("timer").textContent=
+   "DURASI SIMULASI "+seconds+" DETIK";
+ },1000);
  playNext();
 }
 
 function playNext(){
- if(!running || index>=messages.length){
+ if(!running)return;
+ if(index>=current.length){
   running=false;
-  document.getElementById("status").textContent="● SIMULASI SELESAI";
+  clearInterval(timerInterval);
+  document.getElementById("callStatus").textContent="SIMULASI SELESAI";
+  document.getElementById("message").textContent="Skenario selesai. Terima kasih!";
   return;
  }
-
- const message=messages[index];
- document.getElementById("script").textContent=message;
- document.getElementById("status").textContent="● AUDIO PRANK DIPUTAR";
-
- const speech=new SpeechSynthesisUtterance(message);
- speech.lang="id-ID";
- speech.rate=0.95;
- speech.onend=()=>{
-  if(running){
-   index++;
-   setTimeout(playNext,500);
-  }
+ const line=current[index];
+ document.getElementById("message").textContent=line;
+ document.getElementById("callStatus").textContent="AUDIO SIMULASI";
+ const utterance=new SpeechSynthesisUtterance(line);
+ utterance.lang="id-ID";
+ utterance.rate=Number(document.getElementById("speed").value);
+ utterance.onend=()=>{
+  if(running){index++;setTimeout(playNext,450)}
  };
- speech.onerror=()=>{running=false;};
- speechSynthesis.cancel();
- speechSynthesis.speak(speech);
+ utterance.onerror=()=>{running=false};
+ speechSynthesis.speak(utterance);
 }
 
-function speakAgain(){
- if(!document.getElementById("number").value.trim()){
-  alert("Masukkan nomor terlebih dahulu!");
-  return;
- }
- if(!confirm("Pastikan penerima setuju mendengarkan audio prank. Putar ulang?"))return;
+function replay(){
+ if(!current.length){alert("Mulai simulasi terlebih dahulu.");return}
+ speechSynthesis.cancel();
  running=true;
  index=0;
- speechSynthesis.cancel();
  playNext();
 }
 
-function stopPrank(){
+function stopAudio(){
  running=false;
  speechSynthesis.cancel();
- document.getElementById("status").textContent="● SIMULASI DIHENTIKAN";
- document.getElementById("script").textContent="Simulasi telah dihentikan.";
+ document.getElementById("callStatus").textContent="AUDIO DIHENTIKAN";
+}
+
+function endCall(){
+ stopAudio();
+ clearInterval(timerInterval);
+ document.getElementById("call").style.display="none";
+ document.getElementById("setup").style.display="block";
+ document.getElementById("timer").textContent="SIMULASI BELUM DIMULAI";
 }
 </script>
 </body>
